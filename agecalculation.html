@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Age Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e3c72, #2a5298);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated frame */
+.frame {
+  padding: 4px;
+  border-radius: 20px;
+  background: linear-gradient(270deg, #ff512f, #dd2476, #24c6dc, #514a9d);
+  background-size: 600% 600%;
+  animation: borderMove 6s ease infinite;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glass card */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 35px;
+  width: 360px;
+  text-align: center;
+  color: #fff;
+}
+
+.card h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.today {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.calculate {
+  background: #00c6ff;
+  color: #000;
+}
+
+.calculate:hover {
+  background: #00a8e8;
+}
+
+.reset {
+  background: #ff4b5c;
+  color: #fff;
+}
+
+.reset:hover {
+  background: #e63946;
+}
+
+.result {
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+  <div class="card">
+    <h1>Age Calculator</h1>
+    <div class="today" id="todayDate"></div>
+
+    <input type="date" id="dob">
+
+    <div class="buttons">
+      <button class="calculate" onclick="calculateAge()">Calculate</button>
+      <button class="reset" onclick="resetData()">Reset</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+</div>
+
+<script>
+const today = new Date();
+document.getElementById("todayDate").innerText =
+  "Today's Date: " + today.toDateString();
+
+function calculateAge() {
+  const dobInput = document.getElementById("dob").value;
+  const result = document.getElementById("result");
+
+  if (!dobInput) {
+    result.innerText = "⚠ Please select your date of birth!";
+    return;
+  }
+
+  const dob = new Date(dobInput);
+  const diffTime = today - dob;
+  const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  const years = Math.floor(totalDays / 365);
+  const days = totalDays % 365;
+
+  result.innerHTML = `
+    🎉 <strong>Your Exact Age</strong><br>
+    ${years} Years<br>
+    ${days} Days
+  `;
+}
+
+function resetData() {
+  document.getElementById("dob").value = "";
+  document.getElementById("result").innerText = "";
+}
+</script>
+
+</body>
+</html>
